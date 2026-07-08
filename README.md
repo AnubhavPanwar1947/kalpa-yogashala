@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kalpa Yogshala — Website
 
-## Getting Started
+Separate project from **Pelagic Marine**. Same stack: Next.js + TypeScript + Tailwind.
 
-First, run the development server:
+## Folder
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+C:\Users\Admin\Projects\kalpa-yogshala
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally (Windows PowerShell)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+cd C:\Users\Admin\Projects\kalpa-yogshala
+npm.cmd run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000
 
-## Learn More
+## Edit content first
 
-To learn more about Next.js, take a look at the following resources:
+Most text lives in **`src/lib/site-data.ts`**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Institute name, phone, WhatsApp, email, address
+- Class schedule
+- Nav links
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+| URL | File |
+|-----|------|
+| Home | `src/app/page.tsx` |
+| Classes | `src/app/classes/page.tsx` |
+| About | `src/app/about/page.tsx` |
+| Contact | `src/app/contact/page.tsx` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## GitHub (do this next)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create new repo on GitHub: `kalpa-yogshala`
+2. In this folder:
+
+```powershell
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/kalpa-yogshala.git
+git add .
+git commit -m "Kalpa Yogshala website v1 starter"
+git push -u origin main
+```
+
+## Cursor
+
+**File → New Window → Open Folder** → `kalpa-yogshala`
+
+Use a **new chat** in that window for yoga work only.
+
+## Deploy (later)
+
+Vercel → New Project → import `kalpa-yogshala` repo → free `.vercel.app` URL.

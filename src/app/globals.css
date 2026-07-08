@@ -1,26 +1,420 @@
 @import "tailwindcss";
 
+/*
+  Kalpa Yogshala — medium light, flowing Hindu × Buddhist aurora
+  Soft color washes — no hard slashes
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ede6da;
+  /* Hindu × Buddhist text — shared earth body, dual-tradition headings */
+  --foreground: #5c4f42;
+  --yoga-ink: #3a2d52;
+  --yoga-deep: #1a2d4a;
+  --yoga-charcoal: #3d3228;
+  --yoga-steel: #5c4f42;
+  --yoga-slate: #6d756c;
+  --yoga-cream: #ede6da;
+  --yoga-sand: #e2d8c8;
+  --yoga-warm: #d8cbb8;
+  --yoga-mist: #f2ebe2;
+  --yoga-incense: #e8dfd2;
+
+  --yoga-saffron: #d4822a;
+  --yoga-vermillion: #b8382a;
+  --yoga-turmeric: #c9941a;
+  --yoga-gold: #b8860b;
+  --yoga-gold-light: #d4a017;
+  --yoga-maroon: #7a2840;
+
+  --yoga-lotus: #d4a8a8;
+  --yoga-lotus-deep: #b87078;
+  --yoga-thangka: #3a5088;
+  --yoga-thangka-light: #5a72a8;
+  --yoga-bodhi: #4a6b52;
+  --yoga-robe: #9a6830;
+
+  --yoga-forest: var(--yoga-bodhi);
+  --yoga-sage: #6b8268;
+  --yoga-earth: #6b5a48;
+  --yoga-indigo: var(--yoga-thangka);
+  --yoga-text-link: #9a6830;
+  --yoga-text-sacred: #c9941a;
+  --yoga-text-hindu: #b8382a;
+  --yoga-text-buddhist: #3a5088;
+
+  /* Soft washes — matched to text-dharma-heading & text-eyebrow-dharma */
+  --wash-heading: 20%;
+  --wash-heading-mid: 14%;
+  --wash-eyebrow: 18%;
+  --wash-eyebrow-mid: 12%;
+  --wash-trust: 10%;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-yoga-ink: var(--yoga-ink);
+  --color-yoga-deep: var(--yoga-deep);
+  --color-yoga-charcoal: var(--yoga-charcoal);
+  --color-yoga-steel: var(--yoga-steel);
+  --color-yoga-slate: var(--yoga-slate);
+  --color-yoga-cream: var(--yoga-cream);
+  --color-yoga-sand: var(--yoga-sand);
+  --color-yoga-warm: var(--yoga-warm);
+  --color-yoga-mist: var(--yoga-mist);
+  --color-yoga-saffron: var(--yoga-saffron);
+  --color-yoga-vermillion: var(--yoga-vermillion);
+  --color-yoga-turmeric: var(--yoga-turmeric);
+  --color-yoga-gold: var(--yoga-gold);
+  --color-yoga-gold-light: var(--yoga-gold-light);
+  --color-yoga-maroon: var(--yoga-maroon);
+  --color-yoga-lotus: var(--yoga-lotus);
+  --color-yoga-lotus-deep: var(--yoga-lotus-deep);
+  --color-yoga-thangka: var(--yoga-thangka);
+  --color-yoga-thangka-light: var(--yoga-thangka-light);
+  --color-yoga-bodhi: var(--yoga-bodhi);
+  --color-yoga-robe: var(--yoga-robe);
+  --color-yoga-forest: var(--yoga-forest);
+  --color-yoga-sage: var(--yoga-sage);
+  --color-yoga-earth: var(--yoga-earth);
+  --color-yoga-indigo: var(--yoga-indigo);
+  --color-yoga-incense: var(--yoga-incense);
+  --color-yoga-text-link: var(--yoga-text-link);
+  --color-yoga-text-sacred: var(--yoga-text-sacred);
+  --color-yoga-text-hindu: var(--yoga-text-hindu);
+  --color-yoga-text-buddhist: var(--yoga-text-buddhist);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-playfair);
 }
 
 body {
-  background: var(--background);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--yoga-cream);
+  background-image: linear-gradient(
+    165deg,
+    #ebe2d4 0%,
+    #ede6da 40%,
+    #e8dfd0 100%
+  );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--yoga-ink);
+}
+
+p {
+  color: var(--yoga-steel);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 12% 18%,
+      color-mix(in srgb, var(--yoga-saffron) 34%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-saffron) 10%, transparent) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 55% 48% at 88% 12%,
+      color-mix(in srgb, var(--yoga-vermillion) 22%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-vermillion) 8%, transparent) 45%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 65% 55% at 92% 88%,
+      color-mix(in srgb, var(--yoga-thangka) 26%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-thangka) 7%, transparent) 48%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 8% 82%,
+      color-mix(in srgb, var(--yoga-bodhi) 24%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-bodhi) 6%, transparent) 46%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 48% 52%,
+      color-mix(in srgb, var(--yoga-maroon) 8%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 62% 28%,
+      color-mix(in srgb, var(--yoga-thangka-light) 14%, transparent) 0%,
+      transparent 68%
+    );
+  filter: blur(52px);
+  animation: sacred-flow 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 247, 0.35) 0%,
+    transparent 28%,
+    transparent 72%,
+    rgba(224, 213, 198, 0.25) 100%
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+/* Section washes — same stops as text-dharma-heading & text-eyebrow-dharma */
+.bg-wash-heading {
+  background: linear-gradient(
+    128deg,
+    color-mix(in srgb, var(--yoga-maroon) var(--wash-heading), transparent) 0%,
+    color-mix(in srgb, var(--yoga-thangka) var(--wash-heading-mid), transparent) 52%,
+    color-mix(in srgb, var(--yoga-bodhi) var(--wash-heading), transparent) 100%
+  );
+}
+
+.bg-wash-eyebrow {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--yoga-saffron) var(--wash-eyebrow), transparent) 0%,
+    color-mix(in srgb, var(--yoga-vermillion) var(--wash-eyebrow-mid), transparent) 45%,
+    color-mix(in srgb, var(--yoga-thangka-light) var(--wash-eyebrow), transparent) 100%
+  );
+}
+
+.bg-wash-dharma {
+  background:
+    linear-gradient(
+      128deg,
+      color-mix(in srgb, var(--yoga-maroon) 14%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-thangka) 11%, transparent) 52%,
+      color-mix(in srgb, var(--yoga-bodhi) 14%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--yoga-saffron) 16%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-vermillion) 12%, transparent) 45%,
+      color-mix(in srgb, var(--yoga-thangka-light) 14%, transparent) 100%
+    );
+}
+
+.bg-wash-trust {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--yoga-saffron) var(--wash-trust), transparent) 0%,
+    color-mix(in srgb, var(--yoga-vermillion) 8%, transparent) 45%,
+    color-mix(in srgb, var(--yoga-thangka-light) var(--wash-trust), transparent) 100%
+  );
+}
+
+/* Aliases — same palette, matched to text gradients */
+.bg-flow-saffron,
+.bg-flow-lotus,
+.bg-flow-vermillion {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--yoga-saffron) var(--wash-eyebrow), transparent) 0%,
+    color-mix(in srgb, var(--yoga-vermillion) var(--wash-eyebrow-mid), transparent) 45%,
+    color-mix(in srgb, var(--yoga-thangka-light) var(--wash-eyebrow), transparent) 100%
+  );
+}
+
+.bg-flow-bodhi,
+.bg-flow-thangka {
+  background: linear-gradient(
+    128deg,
+    color-mix(in srgb, var(--yoga-maroon) var(--wash-heading), transparent) 0%,
+    color-mix(in srgb, var(--yoga-thangka) var(--wash-heading-mid), transparent) 52%,
+    color-mix(in srgb, var(--yoga-bodhi) var(--wash-heading), transparent) 100%
+  );
+}
+
+.bg-flow-trust {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--yoga-saffron) var(--wash-trust), transparent) 0%,
+    color-mix(in srgb, var(--yoga-vermillion) 8%, transparent) 45%,
+    color-mix(in srgb, var(--yoga-thangka-light) var(--wash-trust), transparent) 100%
+  );
+}
+
+.bg-temple-gradient {
+  background:
+    linear-gradient(
+      128deg,
+      color-mix(in srgb, var(--yoga-maroon) 16%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-thangka) 13%, transparent) 52%,
+      color-mix(in srgb, var(--yoga-bodhi) 16%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--yoga-saffron) 18%, transparent) 0%,
+      color-mix(in srgb, var(--yoga-vermillion) 14%, transparent) 45%,
+      color-mix(in srgb, var(--yoga-thangka-light) 16%, transparent) 100%
+    );
+}
+
+.bg-parchment {
+  background:
+    linear-gradient(
+      128deg,
+      color-mix(in srgb, var(--yoga-maroon) 4%, rgba(255, 252, 247, 0.94)) 0%,
+      color-mix(in srgb, var(--yoga-thangka) 3%, rgba(245, 238, 228, 0.9)) 52%,
+      color-mix(in srgb, var(--yoga-bodhi) 4%, rgba(242, 235, 224, 0.92)) 100%
+    );
+  backdrop-filter: blur(8px);
+}
+
+.bg-dharma-strip {
+  background: linear-gradient(
+    90deg,
+    var(--yoga-saffron) 0%,
+    var(--yoga-vermillion) 25%,
+    var(--yoga-turmeric) 50%,
+    var(--yoga-bodhi) 75%,
+    var(--yoga-thangka) 100%
+  );
+}
+
+.card-sacred {
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card-sacred:hover {
+  border-color: color-mix(in srgb, var(--yoga-saffron) 45%, transparent);
+  box-shadow:
+    0 10px 36px color-mix(in srgb, var(--yoga-thangka) 12%, transparent),
+    0 4px 14px color-mix(in srgb, var(--yoga-maroon) 10%, transparent);
+  transform: translateY(-2px);
+}
+
+.logo-mandala {
+  background: conic-gradient(
+    from 210deg,
+    color-mix(in srgb, var(--yoga-saffron) 22%, transparent),
+    color-mix(in srgb, var(--yoga-vermillion) 18%, transparent),
+    color-mix(in srgb, var(--yoga-maroon) 16%, transparent),
+    color-mix(in srgb, var(--yoga-bodhi) 20%, transparent),
+    color-mix(in srgb, var(--yoga-thangka) 18%, transparent),
+    color-mix(in srgb, var(--yoga-saffron) 22%, transparent)
+  );
+}
+
+.cta-temple {
+  background: linear-gradient(
+    128deg,
+    var(--yoga-vermillion) 0%,
+    var(--yoga-maroon) 28%,
+    var(--yoga-bodhi) 58%,
+    var(--yoga-thangka) 100%
+  );
+}
+
+.text-dharma-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--yoga-saffron),
+    var(--yoga-vermillion),
+    var(--yoga-thangka)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-dharma-heading {
+  background: linear-gradient(
+    128deg,
+    var(--yoga-maroon) 0%,
+    var(--yoga-thangka) 52%,
+    var(--yoga-bodhi) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-eyebrow-dharma {
+  background: linear-gradient(
+    90deg,
+    var(--yoga-saffron) 0%,
+    var(--yoga-vermillion) 45%,
+    var(--yoga-thangka-light) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-sacred-hindu {
+  color: var(--yoga-text-hindu);
+}
+
+.text-sacred-buddhist {
+  color: var(--yoga-text-buddhist);
+}
+
+@keyframes sacred-flow {
+  0% {
+    transform: translate(0%, 0%) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(2.5%, -1.5%) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    transform: translate(-1.5%, 2%) scale(1.05) rotate(-0.4deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before {
+    animation: none;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+
+  .card-sacred:hover {
+    transform: none;
+  }
 }

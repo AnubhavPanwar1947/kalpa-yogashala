@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# unused local stock images (site uses logo only)
+/public/images/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
